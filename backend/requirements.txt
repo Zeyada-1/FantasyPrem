@@ -1,0 +1,28 @@
+# Web framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+
+# Database
+sqlalchemy==2.0.35
+alembic==1.13.2
+
+# Environment / Settings
+python-dotenv==1.0.1
+pydantic-settings==2.5.2
+
+# Data pipeline
+soccerdata==1.8.8
+pandas==2.2.3
+requests==2.32.3
+
+# ML / AI
+scikit-learn==1.5.2
+joblib==1.4.2
+numpy==1.26.4
+
+# Jupyter (for exploration notebooks)
+jupyter==1.1.1
+matplotlib==3.9.2
+
+# CORS
+python-multipart==0.0.12

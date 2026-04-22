@@ -1,0 +1,84 @@
+{
+  "mae": 2.4636,
+  "rmse": 3.3153,
+  "r2": 0.0751,
+  "samples_trained": 9100,
+  "samples_tested": 5730,
+  "top_features": [
+    {
+      "feature": "total_score_season_avg",
+      "readable_name": "Season Average",
+      "importance": 0.1189
+    },
+    {
+      "feature": "minutes_played_roll3",
+      "readable_name": "minutes_played_roll3",
+      "importance": 0.0688
+    },
+    {
+      "feature": "total_score_roll3",
+      "readable_name": "Recent Form (3-game)",
+      "importance": 0.0545
+    },
+    {
+      "feature": "price",
+      "readable_name": "Price",
+      "importance": 0.0489
+    },
+    {
+      "feature": "value_ratio",
+      "readable_name": "Value Ratio",
+      "importance": 0.0346
+    },
+    {
+      "feature": "pressing_score_season_avg",
+      "readable_name": "pressing_score_season_avg",
+      "importance": 0.0314
+    },
+    {
+      "feature": "defending_score_season_avg",
+      "readable_name": "defending_score_season_avg",
+      "importance": 0.0285
+    },
+    {
+      "feature": "pressing_score_roll3",
+      "readable_name": "pressing_score_roll3",
+      "importance": 0.0263
+    },
+    {
+      "feature": "defending_score_roll3",
+      "readable_name": "Defending (recent)",
+      "importance": 0.0257
+    },
+    {
+      "feature": "minutes_trend",
+      "readable_name": "Minutes Trend",
+      "importance": 0.0254
+    },
+    {
+      "feature": "total_points_season_avg",
+      "readable_name": "Season Avg Points",
+      "importance": 0.0251
+    },
+    {
+      "feature": "possession_score_season_avg",
+      "readable_name": "possession_score_season_avg",
+      "importance": 0.0251
+    },
+    {
+      "feature": "passing_score_season_avg",
+      "readable_name": "passing_score_season_avg",
+      "importance": 0.0223
+    },
+    {
+      "feature": "bps_roll5",
+      "readable_name": "bps_roll5",
+      "importance": 0.022
+    },
+    {
+      "feature": "influence_roll5",
+      "readable_name": "influence_roll5",
+      "importance": 0.0207
+    }
+  ]
+}

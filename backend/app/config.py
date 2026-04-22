@@ -1,0 +1,16 @@
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    database_url: str = "sqlite:///./fantasy_football.db"
+    api_host: str = "0.0.0.0"
+    api_port: int = 8000
+    debug: bool = True
+    league: str = "ENG-Premier League"
+    season: str = "2024-2025"
+
+    class Config:
+        env_file = ".env"
+
+
+settings = Settings()
