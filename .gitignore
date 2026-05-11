@@ -37,6 +37,16 @@ frontend/build/
 *.swp
 *.swo
 
+# Claude Code workspace (lives in the user home directory, never in the repo)
+.claude/
+
+# Logs
+*.log
+
+# Local analysis outputs (not part of the deliverable)
+backtest_*.csv
+backtest_*.py
+
 # OS
 .DS_Store
 Thumbs.db
@@ -44,3 +54,5 @@ Thumbs.db
 # Database
 *.db
 *.sqlite3
+# ...except the bundled production DB so the examiner can run the app immediately.
+!fantasy_football.db

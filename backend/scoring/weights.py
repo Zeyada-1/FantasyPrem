@@ -37,7 +37,7 @@ DEFAULT_WEIGHTS: dict[str, dict[str, float]] = {
     "DEF": {
         GOAL_CONTRIBUTION: 0.10,
         PASSING: 0.15,
-        DEFENDING: 0.35,
+        DEFENDING: 0.40,
         POSSESSION: 0.10,
         PRESSING: 0.15,
         DISCIPLINE: 0.10,
@@ -55,7 +55,7 @@ DEFAULT_WEIGHTS: dict[str, dict[str, float]] = {
     },
     # Attacking midfielder — high goal contribution + passing
     "AM": {
-        GOAL_CONTRIBUTION: 0.30,
+        GOAL_CONTRIBUTION: 0.35,
         PASSING: 0.25,
         DEFENDING: 0.05,
         POSSESSION: 0.15,
@@ -74,7 +74,7 @@ DEFAULT_WEIGHTS: dict[str, dict[str, float]] = {
         GOALKEEPING: 0.00,
     },
     "FWD": {
-        GOAL_CONTRIBUTION: 0.40,
+        GOAL_CONTRIBUTION: 0.45,
         PASSING: 0.15,
         DEFENDING: 0.05,
         POSSESSION: 0.20,
@@ -96,8 +96,7 @@ TRADITIONAL_FPL_POINTS = {
 
 
 # ── Extra bonus points: our twist on top of real FPL points ──
-# These reward "glue players" whose contributions go unnoticed.
-# Thresholds are based on actual data distributions (p90/p95 values).
+# Thresholds are empirically derived from p90/p95 of observed per-GW distributions.
 # Format: list of (stat_name, threshold, points, label) tuples.
 # A player earns the bonus if stat >= threshold.
 EXTRA_POINTS_RULES: dict[str, list[tuple[str, float, int, str]]] = {

@@ -14,7 +14,7 @@ class Gameweek(Base):
     start_date: Mapped[date | None] = mapped_column(nullable=True)
     end_date: Mapped[date | None] = mapped_column(nullable=True)
     deadline_time: Mapped[str | None] = mapped_column(String(30), nullable=True)
-    season: Mapped[str] = mapped_column(String(20), default="2024-2025")
+    season: Mapped[str] = mapped_column(String(20), default="2025-2026")
     is_current: Mapped[bool] = mapped_column(default=False)
     is_next: Mapped[bool] = mapped_column(default=False)
     finished: Mapped[bool] = mapped_column(default=False)

@@ -8,7 +8,7 @@ import {
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { getRecommendations } from "../api/client";
+import { getRecommendations, getModelInfo } from "../api/client";
 
 const positionColors = {
   GK: "var(--pos-gk)",
@@ -29,6 +29,8 @@ function Recommendations() {
   const [loading, setLoading] = useState(true);
   const [posFilter, setPosFilter] = useState(null);
   const [showHow, setShowHow] = useState(false);
+  const [modelInfo, setModelInfo] = useState(null);
+  const [showModelDetails, setShowModelDetails] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -39,6 +41,10 @@ function Recommendations() {
       .catch(() => setData(null))
       .finally(() => setLoading(false));
   }, [posFilter]);
+
+  useEffect(() => {
+    getModelInfo().then(setModelInfo).catch(() => setModelInfo(null));
+  }, []);
 
   return (
     <Box>
@@ -63,6 +69,94 @@ function Recommendations() {
           Top picks for {data?.gameweek ? `Gameweek ${data.gameweek}` : "the upcoming gameweek"} — powered by machine learning
         </Typography>
       </Box>
+
+      {/* Model performance panel */}
+      {modelInfo && (
+        <Box
+          className="fade-in stagger-1"
+          sx={{
+            mb: 3,
+            p: 2,
+            borderRadius: "var(--radius-md)",
+            border: "1px solid rgba(245, 158, 11, 0.15)",
+            backgroundColor: "rgba(245, 158, 11, 0.04)",
+            opacity: 0,
+          }}
+        >
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.2 }}>
+            <Typography
+              sx={{
+                fontSize: "0.7rem",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: "#f59e0b",
+              }}
+            >
+              Model Performance
+            </Typography>
+            <Box
+              onClick={() => setShowModelDetails((v) => !v)}
+              sx={{
+                fontSize: "0.65rem",
+                color: "var(--text-muted)",
+                cursor: "pointer",
+                ml: "auto",
+                "&:hover": { color: "#a78bfa" },
+              }}
+            >
+              {showModelDetails ? "Hide details" : "Show details"}
+            </Box>
+          </Box>
+          <Box sx={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
+            <Stat
+              label="Top-15 lift vs population"
+              value={`+${modelInfo.backtest.top15_lift_pct.toFixed(0)}%`}
+              color="#10b981"
+            />
+            <Stat
+              label="Hit rate (4+ pts)"
+              value={`${(modelInfo.backtest.hit_rate_ge_4 * 100).toFixed(0)}%`}
+              color="#a78bfa"
+            />
+            <Stat
+              label="MAE per prediction"
+              value={`${modelInfo.training.mae.toFixed(2)} pts`}
+              color="#f59e0b"
+            />
+            <Stat
+              label="Validated across"
+              value={`${modelInfo.backtest.windows_evaluated} gameweeks`}
+              color="#3b82f6"
+            />
+          </Box>
+          {showModelDetails && (
+            <Box
+              sx={{
+                mt: 2,
+                pt: 2,
+                borderTop: "1px solid rgba(245, 158, 11, 0.1)",
+                fontSize: "0.75rem",
+                color: "var(--text-secondary)",
+                lineHeight: 1.7,
+              }}
+            >
+              <Typography sx={{ fontSize: "0.75rem", mb: 0.8 }}>
+                Random Forest regressor trained on {modelInfo.training.samples_trained.toLocaleString()} player-gameweek samples
+                using walk-forward validation. Pooled Pearson r = {modelInfo.backtest.pooled_pearson_r.toFixed(2)}, R² = {modelInfo.training.r2.toFixed(3)},
+                RMSE = {modelInfo.training.rmse.toFixed(2)} pts. Hit rate for 10+ point hauls: {(modelInfo.backtest.hit_rate_ge_10 * 100).toFixed(0)}%.
+              </Typography>
+              <Typography sx={{ fontSize: "0.7rem", color: "var(--text-muted)", mt: 1 }}>
+                Most influential features:{" "}
+                {modelInfo.top_features?.slice(0, 3).map((f) => f.readable_name).join(" · ")}
+              </Typography>
+              <Typography sx={{ fontSize: "0.7rem", color: "var(--text-muted)", mt: 1, fontStyle: "italic" }}>
+                Predictions are probabilistic. Per-week fantasy points are noisy; a player can score zero in a gameweek the model rated highly. Treat picks as one input, not a guarantee.
+              </Typography>
+            </Box>
+          )}
+        </Box>
+      )}
 
       {/* Position Filter */}
       <Box
@@ -368,6 +462,27 @@ function Recommendations() {
           </Box>
         )}
       </Box>
+    </Box>
+  );
+}
+
+function Stat({ label, value, color }) {
+  return (
+    <Box sx={{ minWidth: 110 }}>
+      <Typography
+        sx={{
+          fontSize: "1.1rem",
+          fontWeight: 800,
+          fontFamily: '"JetBrains Mono", monospace',
+          color: color || "#e8eaff",
+          lineHeight: 1.1,
+        }}
+      >
+        {value}
+      </Typography>
+      <Typography sx={{ fontSize: "0.65rem", color: "var(--text-muted)", mt: 0.3 }}>
+        {label}
+      </Typography>
     </Box>
   );
 }

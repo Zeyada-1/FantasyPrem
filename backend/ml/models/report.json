@@ -1,84 +1,84 @@
 {
-  "mae": 2.4636,
-  "rmse": 3.3153,
-  "r2": 0.0751,
-  "samples_trained": 9100,
-  "samples_tested": 5730,
+  "mae": 2.4686,
+  "rmse": 3.3477,
+  "r2": 0.0853,
+  "samples_trained": 10436,
+  "samples_tested": 7066,
   "top_features": [
     {
       "feature": "total_score_season_avg",
       "readable_name": "Season Average",
-      "importance": 0.1189
-    },
-    {
-      "feature": "minutes_played_roll3",
-      "readable_name": "minutes_played_roll3",
-      "importance": 0.0688
+      "importance": 0.0992
     },
     {
       "feature": "total_score_roll3",
       "readable_name": "Recent Form (3-game)",
-      "importance": 0.0545
+      "importance": 0.0905
+    },
+    {
+      "feature": "minutes_played_roll3",
+      "readable_name": "Minutes (recent)",
+      "importance": 0.0568
     },
     {
       "feature": "price",
       "readable_name": "Price",
-      "importance": 0.0489
+      "importance": 0.0428
     },
     {
       "feature": "value_ratio",
       "readable_name": "Value Ratio",
-      "importance": 0.0346
+      "importance": 0.0371
     },
     {
-      "feature": "pressing_score_season_avg",
-      "readable_name": "pressing_score_season_avg",
-      "importance": 0.0314
+      "feature": "total_score_roll5",
+      "readable_name": "Form (5-game)",
+      "importance": 0.0326
     },
     {
       "feature": "defending_score_season_avg",
-      "readable_name": "defending_score_season_avg",
-      "importance": 0.0285
-    },
-    {
-      "feature": "pressing_score_roll3",
-      "readable_name": "pressing_score_roll3",
-      "importance": 0.0263
-    },
-    {
-      "feature": "defending_score_roll3",
-      "readable_name": "Defending (recent)",
-      "importance": 0.0257
-    },
-    {
-      "feature": "minutes_trend",
-      "readable_name": "Minutes Trend",
-      "importance": 0.0254
+      "readable_name": "Defending (season)",
+      "importance": 0.0294
     },
     {
       "feature": "total_points_season_avg",
       "readable_name": "Season Avg Points",
-      "importance": 0.0251
+      "importance": 0.0262
     },
     {
-      "feature": "possession_score_season_avg",
-      "readable_name": "possession_score_season_avg",
-      "importance": 0.0251
+      "feature": "defending_score_roll3",
+      "readable_name": "Defending (recent)",
+      "importance": 0.0259
+    },
+    {
+      "feature": "pressing_score_season_avg",
+      "readable_name": "Pressing (season)",
+      "importance": 0.0241
+    },
+    {
+      "feature": "defending_score_roll5",
+      "readable_name": "Defending (5-game)",
+      "importance": 0.0235
     },
     {
       "feature": "passing_score_season_avg",
-      "readable_name": "passing_score_season_avg",
-      "importance": 0.0223
+      "readable_name": "Passing (season)",
+      "importance": 0.0235
     },
     {
       "feature": "bps_roll5",
-      "readable_name": "bps_roll5",
-      "importance": 0.022
+      "readable_name": "Bonus Points (5-game)",
+      "importance": 0.0224
     },
     {
       "feature": "influence_roll5",
-      "readable_name": "influence_roll5",
-      "importance": 0.0207
+      "readable_name": "Influence (5-game)",
+      "importance": 0.0216
+    },
+    {
+      "feature": "goal_contribution_score_season_avg",
+      "readable_name": "Goal Threat (season)",
+      "importance": 0.0215
     }
   ]
 }

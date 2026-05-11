@@ -102,7 +102,7 @@ def import_gameweeks(db: Session, events_data: list[dict]) -> dict[int, int]:
         if not gw:
             gw = Gameweek(
                 number=ev["id"],
-                season="2024-2025",
+                season="2025-2026",
                 is_current=ev.get("is_current", False),
             )
             db.add(gw)

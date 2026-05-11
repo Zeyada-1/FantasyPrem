@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     api_port: int = 8000
     debug: bool = True
     league: str = "ENG-Premier League"
-    season: str = "2024-2025"
+    season: str = "2025-2026"
 
     class Config:
         env_file = ".env"

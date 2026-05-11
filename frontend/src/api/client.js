@@ -63,4 +63,8 @@ export const getTopStats = (stat, params = {}) =>
 export const getAiTeamOfTheWeek = () =>
   api.get("/api/recommendations/team-of-the-week").then((r) => r.data);
 
+// Model info (training metrics + backtest aggregates)
+export const getModelInfo = () =>
+  api.get("/api/recommendations/model-info").then((r) => r.data);
+
 export default api;

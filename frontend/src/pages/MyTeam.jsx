@@ -80,6 +80,14 @@ function MyTeam() {
     }).catch(() => {});
   }, [fetchTeam]);
 
+  // Map of player_id -> their captain-adjusted points for the current GW.
+  // Used to show consistent "this gameweek" numbers across the pitch and squad list,
+  // so the per-player tiles sum to the team total displayed at the top.
+  const gwPointsMap = (gwPoints?.players || []).reduce((acc, p) => {
+    acc[p.player_id] = p.captain_adjusted;
+    return acc;
+  }, {});
+
   const showSnack = (message, severity = "success") => {
     setSnack({ open: true, message, severity });
   };
@@ -271,6 +279,8 @@ function MyTeam() {
               onAdd={() => openAddModal("FWD")}
               onRemove={handleRemovePlayer}
               onCaptain={handleSetCaptain}
+              gwPointsMap={gwPointsMap}
+              currentGwNum={currentGwNum}
             />
             {/* MID row */}
             <PitchRow
@@ -281,6 +291,8 @@ function MyTeam() {
               onAdd={() => openAddModal("MID")}
               onRemove={handleRemovePlayer}
               onCaptain={handleSetCaptain}
+              gwPointsMap={gwPointsMap}
+              currentGwNum={currentGwNum}
             />
             {/* DEF row */}
             <PitchRow
@@ -291,6 +303,8 @@ function MyTeam() {
               onAdd={() => openAddModal("DEF")}
               onRemove={handleRemovePlayer}
               onCaptain={handleSetCaptain}
+              gwPointsMap={gwPointsMap}
+              currentGwNum={currentGwNum}
             />
             {/* GK row (bottom) */}
             <PitchRow
@@ -301,6 +315,8 @@ function MyTeam() {
               onAdd={() => openAddModal("GK")}
               onRemove={handleRemovePlayer}
               onCaptain={handleSetCaptain}
+              gwPointsMap={gwPointsMap}
+              currentGwNum={currentGwNum}
             />
           </Box>
         </Box>
@@ -397,6 +413,7 @@ function MyTeam() {
                       onRemove={handleRemovePlayer}
                       onCaptain={handleSetCaptain}
                       actionLoading={actionLoading}
+                      gwPointsMap={gwPointsMap}
                     />
                   ))}
                 </Box>
@@ -628,7 +645,7 @@ function MyTeam() {
 
 /* ────── Pitch components ────── */
 
-function PitchRow({ position, players, maxSlots: max, color, onAdd, onRemove, onCaptain }) {
+function PitchRow({ position, players, maxSlots: max, color, onAdd, onRemove, onCaptain, gwPointsMap, currentGwNum }) {
   const filledSlots = players.length;
   const emptySlots = Math.max(0, max - filledSlots);
 
@@ -641,6 +658,8 @@ function PitchRow({ position, players, maxSlots: max, color, onAdd, onRemove, on
           color={color}
           onRemove={onRemove}
           onCaptain={onCaptain}
+          gwPointsMap={gwPointsMap}
+          currentGwNum={currentGwNum}
         />
       ))}
       {Array.from({ length: emptySlots }).map((_, i) => (
@@ -657,10 +676,11 @@ function PitchRow({ position, players, maxSlots: max, color, onAdd, onRemove, on
   );
 }
 
-function PitchPlayer({ tp, color, onRemove, onCaptain }) {
+function PitchPlayer({ tp, color, onRemove, onCaptain, gwPointsMap, currentGwNum }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const lastName = tp.player.name.split(" ").slice(-1)[0];
   const open = Boolean(anchorEl);
+  const gwPts = gwPointsMap?.[tp.player.id];
 
   const handleClick = (e) => {
     setAnchorEl(anchorEl ? null : e.currentTarget);
@@ -731,8 +751,8 @@ function PitchPlayer({ tp, color, onRemove, onCaptain }) {
         )}
       </Box>
       <Box className="pitch-player-name">{lastName}</Box>
-      {tp.player.total_points != null && (
-        <Box className="pitch-player-pts">{tp.player.total_points} pts</Box>
+      {gwPts != null && (
+        <Box className="pitch-player-pts">{gwPts} pts</Box>
       )}
 
       {/* Popover detail card */}
@@ -811,9 +831,11 @@ function PitchPlayer({ tp, color, onRemove, onCaptain }) {
         <Box sx={{ display: "flex", gap: 2, mb: 2, justifyContent: "center" }}>
           <Box sx={{ textAlign: "center" }}>
             <Typography sx={{ fontSize: "1rem", fontWeight: 800, fontFamily: '"JetBrains Mono", monospace', color: "#f59e0b" }}>
-              {tp.player.total_points ?? "—"}
+              {gwPts ?? "—"}
             </Typography>
-            <Typography sx={{ fontSize: "0.6rem", color: "var(--text-muted)" }}>Total Pts</Typography>
+            <Typography sx={{ fontSize: "0.6rem", color: "var(--text-muted)" }}>
+              {currentGwNum ? `GW ${currentGwNum} Pts` : "GW Pts"}
+            </Typography>
           </Box>
           <Box sx={{ textAlign: "center" }}>
             <Typography sx={{ fontSize: "1rem", fontWeight: 800, fontFamily: '"JetBrains Mono", monospace', color: "#a78bfa" }}>
@@ -937,7 +959,8 @@ function StatCard({ icon, label, value, color, small }) {
   );
 }
 
-function SquadPlayerRow({ tp, posColor, onRemove, onCaptain, actionLoading }) {
+function SquadPlayerRow({ tp, posColor, onRemove, onCaptain, actionLoading, gwPointsMap }) {
+  const gwPts = gwPointsMap?.[tp.player.id];
   return (
     <Box
       sx={{
@@ -1009,7 +1032,7 @@ function SquadPlayerRow({ tp, posColor, onRemove, onCaptain, actionLoading }) {
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        {tp.player.total_points != null && (
+        {gwPts != null && (
           <Box sx={{ textAlign: "right", mr: 1 }}>
             <Typography
               sx={{
@@ -1019,7 +1042,7 @@ function SquadPlayerRow({ tp, posColor, onRemove, onCaptain, actionLoading }) {
                 color: "#f59e0b",
               }}
             >
-              {tp.player.total_points}
+              {gwPts}
             </Typography>
             <Typography sx={{ fontSize: "0.55rem", color: "var(--text-muted)" }}>pts</Typography>
           </Box>

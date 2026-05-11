@@ -20,6 +20,8 @@ def compute_category_scores(stats: PlayerGameweekRawStats) -> dict[str, float]:
     These raw scores represent the contribution in each category before
     normalization. Higher is better for all categories.
     """
+    # ICT 0.1x is cosmetic for single-stat categories (min-max eliminates it) but
+    # load-bearing in pressing, where it balances influence (max ~50) against recoveries.
     return {
         "goal_contribution": (
             stats.goals * 4.0
@@ -158,6 +160,7 @@ def normalize_total_scores_across_positions(
     Returns:
         Adjusted total scores (clamped to 0-10).
     """
+    # (5.0, 1.5) puts ~95% of values in [2.0, 8.0], reserving the tails for exceptional/poor.
     import statistics
 
     if not total_scores:
